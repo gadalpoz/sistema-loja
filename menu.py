@@ -40,6 +40,29 @@ def cadastrar_cliente():
     salvar_dados()
 
 
+def editar_cliente():
+    print ("--- Editar cliente ---")
+    print()
+    if not clientes:
+        print("Nao ha clientes cadastrados.")
+        return
+    
+    nome_buscado = input("Nome do cliente:")
+    cliente_encontrado = False
+    for cliente in clientes:
+        if cliente["nome"] == nome_buscado:
+            cliente_encontrado = True
+            cliente["nome"] = input("\nNovo nome: ")
+            cliente["telefone"] = input("\nNovo telefone: ")
+            print(f'\nCadastro de {cliente["nome"]} atualizado com sucesso.')
+            break
+
+    if not cliente_encontrado:
+        print("Cliente nao encontrado.")
+    else:
+        salvar_dados()
+
+
 def ver_estoque():
     print("\n--- Exibir estoque ---")
     print()
@@ -142,6 +165,26 @@ def remover_produto():
     salvar_dados()
 
 
+def buscar_produto():
+    print ("--- Buscar produto ---")
+    print()
+    
+    produto_buscado = input("Nome do produto: ")
+    produto_encontrado = False
+
+    if not produtos:
+        print("Nao ha produtos cadastrados.")
+        return
+
+    for produto in produtos:
+        if produto["nome"] == produto_buscado:
+            print(f'- {produto["nome"]} | {produto["tamanho"]} | Preco: {produto["preco"]:.2f} | {produto["quantidade"]} em estoque.')
+            break
+
+    if not produto_encontrado:
+        print(f'{produto_buscado} nao foi encontrado.')
+
+
 def buscar_cliente():
     print("\n--- Buscar cliente ---")
     print()
@@ -160,7 +203,7 @@ def buscar_cliente():
             break
     
     if not cliente_encontrado:
-        print("Cliente nao encontrado.")
+        print(f'{cliente_buscado} nao foi encontrado.')
 
 
 def listar_clientes():
@@ -171,6 +214,29 @@ def listar_clientes():
     
     for cliente in clientes:
         print(f'- {cliente["nome"]} | Telefone: {cliente["telefone"]}')
+
+
+def remover_cliente():
+    print ("--- Remover cliente ---")
+    print()
+
+    if not clientes:
+        print ("Nao ha clientes cadastrados.")
+        return
+
+    cliente_buscado = input("Nome do cliente: ")
+    cliente_encontrado = False
+
+    for cliente in clientes:
+        if cliente["nome"] == cliente_buscado:
+            cliente_encontrado = True
+            clientes.remove(cliente)
+            break
+
+    if not cliente_encontrado:
+        print(f'{cliente_buscado} nao foi encontrado.')
+    else:
+        salvar_dados()
 
 
 def historico_vendas():
@@ -208,6 +274,7 @@ def carregar_dados():
 
 
 
+
 def menu():
     while True:
         print("\n=== Sistema da Loja ===")
@@ -222,7 +289,7 @@ def menu():
             case "1":
                 print("\n=== Menu ===")
                 print("\n1 - Cadastrar produto.")
-                print("2 - Buscar produto.(inativo)")
+                print("2 - Buscar produto.")
                 print("3 - Editar produto.")
                 print("4 - Remover produto.")
                 print("5 - Exibir estoque.")
@@ -233,7 +300,7 @@ def menu():
                     case "1":
                         cadastrar_produto()
                     case "2":
-                        print("Metodo em construcao...")
+                        buscar_produto()
                     case "3":
                         editar_produto()
                     case "4":
@@ -248,8 +315,8 @@ def menu():
                 print("\n=== Menu ===")
                 print("\n1 - Cadastrar cliente.")
                 print("2 - Buscar cliente.")
-                print("3 - Editar cliente.(inativo)")
-                print("4 - Remover cliente.(inativo)")
+                print("3 - Editar cliente.")
+                print("4 - Remover cliente.")
                 print("5 - Exibir lista de clientes.")
                 print("9 - Voltar.")
                 opcao = input("\nEscolha uma opcao: ")
@@ -260,9 +327,9 @@ def menu():
                     case "2":
                         buscar_cliente()
                     case "3":
-                        print("Metodo em construcao...")
+                        editar_cliente()
                     case "4":
-                        print("Metodo em construcao...")
+                        remover_cliente()
                     case "5":
                         listar_clientes()
                     case "9":
